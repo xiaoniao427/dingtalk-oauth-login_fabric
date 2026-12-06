@@ -14,9 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v4
-
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -24,15 +21,25 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      # 本地不提交 wrapper 文件（jar 二进制、体积大且来源敏感）。
+      # CI 先用 setup-gradle 装指定版本，再现场生成 wrapper，之后统一走 ./gradlew。
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
 
-      - name: Build with Gradle
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version 8.14.3 --distribution-type bin
+
+      - name: Build
         run: ./gradlew build --no-daemon
 
-      - name: Upload artifacts
+      - name: Self-check
+        run: ./gradlew selfcheck --no-daemon
+
+      - name: Upload test build
         uses: actions/upload-artifact@v4
         with:
-          name: dingtalk-oauth-login
+          name: dingtalk-oauth-login-test
           path: build/libs/*.jar
           if-no-files-found: warn
