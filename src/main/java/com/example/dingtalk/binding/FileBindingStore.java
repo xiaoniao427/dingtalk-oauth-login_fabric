@@ -30,7 +30,7 @@ public class FileBindingStore implements BindingStore {
 
     /** 供生产使用，路径 = config/dingtalk-bindings.json。 */
     public FileBindingStore() {
-        this(ModConfigHolder.configDir().resolve("dingtalk-bindings.json"));
+        this(FabricLoader.getInstance().getConfigDir().resolve("dingtalk-bindings.json"));
     }
 
     /** 供自检注入路径，避免依赖 FabricLoader。 */
@@ -80,13 +80,6 @@ public class FileBindingStore implements BindingStore {
             Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         } catch (IOException e) {
             throw new RuntimeException("写入绑定文件失败: " + file, e);
-        }
-    }
-
-    // 独立 holder，避免与 ModConfig 相互触发类加载。
-    static class ModConfigHolder {
-        static Path configDir() {
-            return FabricLoader.getInstance().getConfigDir();
         }
     }
 }

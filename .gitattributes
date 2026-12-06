@@ -1,5 +1,6 @@
-* text eol=auto
-
+# Gradle wrapper scripts
 gradlew text eol=lf
 gradlew.bat text eol=crlf
-*.jar binary
+
+# Gradle wrapper jar
+gradle-wrapper.jar binary

@@ -16,8 +16,8 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
+    // Gson 会自动包含在 JAR 中，无需重复声明
     implementation 'com.google.code.gson:gson:2.11.0'
-    include 'com.google.code.gson:gson:2.11.0' // 打进 jar，避免服务端缺 Gson
 }
 
 processResources {
@@ -35,23 +35,30 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 // 无测试框架，直接跑各模块自检 main。ponytail: 一个 task 串起来。
 // 注意：必须把测试类加进 main 源集，否则 JavaExec 默认走 module-path，
 // com.sun.net.httpserver 会报 "package exists in another module: jdk.httpserver"。
-sourceSets.main.java.srcDirs += 'src/test/java'
+// 但这样会把测试代码编译进 JAR，所以改为使用 test 源集
+sourceSets {
+    test {
+        java {
+            srcDirs = ['src/test/java']
+        }
+    }
+}
 
 tasks.register('selfcheck_HttpUtilTest', JavaExec) {
     group = 'verification'
-    classpath = sourceSets.main.runtimeClasspath
+    classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.example.dingtalk.util.HttpUtilTest'
 }
 
 tasks.register('selfcheck_BindingManagerTest', JavaExec) {
     group = 'verification'
-    classpath = sourceSets.main.runtimeClasspath
+    classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.example.dingtalk.binding.BindingManagerTest'
 }
 
 tasks.register('selfcheck_FileBindingStoreTest', JavaExec) {
     group = 'verification'
-    classpath = sourceSets.main.runtimeClasspath
+    classpath = sourceSets.test.runtimeClasspath
     mainClass = 'com.example.dingtalk.binding.FileBindingStoreTest'
 }
 

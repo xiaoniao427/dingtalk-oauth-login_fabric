@@ -138,6 +138,13 @@ public class BindingManager {
 
     public void shutdown() {
         scheduler.shutdownNow();
+        try {
+            if (!scheduler.awaitTermination(5, TimeUnit.SECONDS)) {
+                System.err.println("[dingtalk-oauth-login] 绑定线程池未在 5 秒内终止");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private static String enc(String s) {

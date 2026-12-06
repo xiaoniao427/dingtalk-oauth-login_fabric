@@ -24,7 +24,8 @@ public class DingtalkOauthLogin implements ModInitializer {
     /** 全局配置，首次加载时从 config/dingtalk-oauth-login.json 读取。 */
     public static ModConfig config;
 
-    private static BindingManager manager;
+    private static final java.util.concurrent.atomic.AtomicReference<BindingManager> managerRef =
+            new java.util.concurrent.atomic.AtomicReference<>();
 
     @Override
     public void onInitialize() {
@@ -37,13 +38,13 @@ public class DingtalkOauthLogin implements ModInitializer {
         BindingStore store = new FileBindingStore();
 
         ServerLifecycleEvents.SERVER_STARTED.register(s -> {
-            manager = new BindingManager(config, store, new McNotifier(s));
+            managerRef.set(new BindingManager(config, store, new McNotifier(s)));
             LOGGER.info("Dingtalk OAuth2 绑定管理器已就绪");
         });
 
         ServerLifecycleEvents.SERVER_STOPPED.register(s -> {
+            BindingManager manager = managerRef.getAndSet(null);
             if (manager != null) manager.shutdown();
-            manager = null;
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, env) ->
@@ -68,6 +69,7 @@ public class DingtalkOauthLogin implements ModInitializer {
     }
 
     public static BindingManager bindingManager() {
+        BindingManager manager = managerRef.get();
         if (manager == null) throw new IllegalStateException("服务器尚未启动");
         return manager;
     }

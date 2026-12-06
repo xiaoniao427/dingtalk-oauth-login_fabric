@@ -96,7 +96,7 @@ public final class HttpUtil {
         tokenBody.addProperty("code", code);
         tokenBody.addProperty("grantType", "authorization_code");
 
-        HttpRequest tokenRequest = HttpRequest.newBuilder(URI.create(DING_URLS[0]))
+        HttpRequest tokenRequest = HttpRequest.newBuilder(URI.create(TOKEN_URL_REF.get()))
                 .timeout(Duration.ofSeconds(15))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(tokenBody), StandardCharsets.UTF_8))
@@ -112,7 +112,7 @@ public final class HttpUtil {
         }
 
         // 第二步：accessToken -> unionId
-        HttpRequest unionRequest = HttpRequest.newBuilder(URI.create(DING_URLS[1]))
+        HttpRequest unionRequest = HttpRequest.newBuilder(URI.create(USER_INFO_URL_REF.get()))
                 .timeout(Duration.ofSeconds(15))
                 .header("x-acs-dingtalk-access-token", accessToken)
                 .GET()
@@ -137,14 +137,17 @@ public final class HttpUtil {
     private static final String DEFAULT_USER_INFO_URL =
             "https://api.dingtalk.com/v1.0/contact/users/me";
 
+    // 使用 AtomicReference 保证线程安全
+    private static final java.util.concurrent.atomic.AtomicReference<String> TOKEN_URL_REF =
+            new java.util.concurrent.atomic.AtomicReference<>(USER_ACCESS_TOKEN_URL);
+    private static final java.util.concurrent.atomic.AtomicReference<String> USER_INFO_URL_REF =
+            new java.util.concurrent.atomic.AtomicReference<>(DEFAULT_USER_INFO_URL);
+
     // 仅供自检指向本地 mock；生产不修改。
     public static void overrideDingUrls(String tokenUrl, String userInfoUrl) {
-        // ponytail: 测试改静态字段，非线程安全；生产路径不碰。
-        DING_URLS[0] = tokenUrl;
-        DING_URLS[1] = userInfoUrl;
+        TOKEN_URL_REF.set(tokenUrl);
+        USER_INFO_URL_REF.set(userInfoUrl);
     }
-
-    private static final String[] DING_URLS = {USER_ACCESS_TOKEN_URL, DEFAULT_USER_INFO_URL};
 
     private static HttpResponse<String> sendSync(HttpRequest request, int expectedStatus) {
         try {
