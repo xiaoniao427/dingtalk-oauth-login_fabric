@@ -6,7 +6,7 @@
   "description": "使用钉钉扫码授权登录绑定 Minecraft 账号。",
   "authors": ["you"],
   "license": "MIT",
-  "environment": "*",
+  "environment": "server",
   "entrypoints": {
     "main": ["com.example.dingtalk.DingtalkOauthLogin"]
   },
