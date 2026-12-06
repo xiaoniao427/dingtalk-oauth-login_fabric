@@ -28,7 +28,7 @@ public class ModConfig {
     public String clientSecret = "";
 
     // 回调中转 Worker（见 钉钉OAuth2授权登录_CloudflareWorker）
-    public String workerUrl = "https://your-worker.workers.dev";
+    public String workerUrl = "https://dingding.tzhd427.dpdns.org";
     public String workerApiKey = "";
 
     // 自定义提示文案
@@ -40,7 +40,7 @@ public class ModConfig {
 
     // 登录联动：未绑定玩家是否直接踢出
     public boolean kickUnbound = true;
-    public String kickMessage = "请先在游戏内执行 /dtbind 完成钉钉绑定。";
+    public String kickMessage = "请先在游戏内执行 /dingding bind 完成钉钉绑定。";
 
     public static ModConfig load() {
         Path file = file();

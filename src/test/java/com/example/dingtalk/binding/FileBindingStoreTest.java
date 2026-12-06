@@ -25,6 +25,12 @@ public class FileBindingStoreTest {
         check("persisted after reopen", "union-abc".equals(reopened.getUnionId(player)));
         check("file exists", Files.exists(tmp));
 
+        // unbind 持久化
+        reopened.unbind(player);
+        check("unbound in memory", !reopened.isBound(player));
+        FileBindingStore afterUnbind = new FileBindingStore(tmp);
+        check("unbind persisted", !afterUnbind.isBound(player));
+
         // 模拟坏文件不炸服务器
         Files.writeString(tmp, "{not json");
         FileBindingStore broken = new FileBindingStore(tmp);

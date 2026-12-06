@@ -18,4 +18,9 @@ public class InMemoryBindingStore implements BindingStore {
     public String getUnionId(UUID playerUuid) {
         return bindings.get(playerUuid);
     }
+
+    @Override
+    public void unbind(UUID playerUuid) {
+        bindings.remove(playerUuid);
+    }
 }

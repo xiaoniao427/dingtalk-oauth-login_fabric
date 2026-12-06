@@ -3,7 +3,7 @@ package com.example.dingtalk;
 import com.example.dingtalk.binding.BindingManager;
 import com.example.dingtalk.binding.BindingStore;
 import com.example.dingtalk.binding.FileBindingStore;
-import com.example.dingtalk.command.DtBindCommand;
+import com.example.dingtalk.command.DingdingCommand;
 import com.example.dingtalk.config.ModConfig;
 import com.example.dingtalk.mc.McNotifier;
 import net.fabricmc.api.ModInitializer;
@@ -48,7 +48,7 @@ public class DingtalkOauthLogin implements ModInitializer {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registry, env) ->
-                DtBindCommand.register(dispatcher));
+                DingdingCommand.register(dispatcher));
 
         // 登录联动：未绑定玩家可配置踢出
         ServerPlayConnectionEvents.JOIN.register((handler, sender, s) -> {

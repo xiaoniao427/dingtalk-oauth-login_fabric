@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 文件持久化绑定存储：config/dingtalk-bindings.json。
- * 与 {@link ModConfigHolder#configDir()} 保持一致，服务端 config 目录下。
+ * 与服务端 config 目录保持一致。
  *
  * ponytail: JSON 文件 + 读时全量载入，不做增量合并；写用 tmp+move。
  * 单进程串行写（绑定流程很稀疏）够用；要跨进程再换 SQLite/DB。
@@ -48,6 +48,12 @@ public class FileBindingStore implements BindingStore {
     @Override
     public String getUnionId(UUID playerUuid) {
         return bindings.get(playerUuid);
+    }
+
+    @Override
+    public synchronized void unbind(UUID playerUuid) {
+        bindings.remove(playerUuid);
+        save();
     }
 
     private void load() {

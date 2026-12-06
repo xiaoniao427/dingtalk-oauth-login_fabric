@@ -49,16 +49,19 @@
 
 ### 玩家指令
 
-| 指令 | 说明 |
-|------|------|
-| `/dtbind` | 生成绑定二维码，开始绑定流程 |
-| `/dtbind status` | 查看当前绑定状态 |
-| `/dtbind unbind` | 解除当前账号绑定 |
+| 指令 | 权限 | 说明 |
+|------|------|------|
+| `/dingding help` | 所有人 | 显示帮助信息 |
+| `/dingding bind` | 所有人 | 生成钉钉授权链接，开始绑定流程 |
+| `/dingding query <玩家名>` | OP (level 2) | 查询指定玩家的钉钉绑定状态 |
+| `/dingding unbind <玩家名>` | OP (level 2) | 解除指定玩家的钉钉绑定 |
+
+> `query` 和 `unbind` 支持在线玩家名 Tab 补全。
 
 ### 绑定流程
 
-1. 玩家输入 `/dtbind`
-2. 系统生成钉钉扫码链接（或二维码）
+1. 玩家输入 `/dingding bind`
+2. 系统生成钉钉授权链接（点击可打开网页）
 3. 玩家使用钉钉 App 扫码并授权
 4. 系统轮询获取授权结果
 5. 绑定成功，`unionId` 与 MC 账号关联并保存
@@ -105,7 +108,7 @@ src/main/java/com/example/dingtalk/
 │   ├── FileBindingStore.java    # 文件存储
 │   └── BindingManager.java      # 绑定逻辑管理
 ├── mc/McNotifier.java           # MC 消息通知
-└── command/DtBindCommand.java   # 指令处理
+└── command/DingdingCommand.java # /dingding 指令
 ```
 
 ### 自检

@@ -18,4 +18,7 @@ public interface BindingStore {
     default boolean isBound(UUID playerUuid) {
         return getUnionId(playerUuid) != null;
     }
+
+    /** 解除绑定。 */
+    void unbind(UUID playerUuid);
 }
