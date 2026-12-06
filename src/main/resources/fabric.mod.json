@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dingtalk-oauth-login",
+  "version": "${version}",
+  "name": "DingTalk OAuth2 Login",
+  "description": "使用钉钉扫码授权登录绑定 Minecraft 账号。",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.dingtalk.DingtalkOauthLogin"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.10",
+    "java": ">=21"
+  }
+}

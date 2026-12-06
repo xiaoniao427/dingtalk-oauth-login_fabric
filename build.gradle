@@ -1,0 +1,61 @@
+plugins {
+    id 'fabric-loom' version '1.14.5'
+    id 'java'
+}
+
+version = '1.0.0'
+group = 'com.example.dingtalk'
+
+base { archivesName = 'dingtalk-oauth-login' }
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    implementation 'com.google.code.gson:gson:2.11.0'
+    include 'com.google.code.gson:gson:2.11.0' // 打进 jar，避免服务端缺 Gson
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// 无测试框架，直接跑各模块自检 main。ponytail: 一个 task 串起来。
+// 注意：必须把测试类加进 main 源集，否则 JavaExec 默认走 module-path，
+// com.sun.net.httpserver 会报 "package exists in another module: jdk.httpserver"。
+sourceSets.main.java.srcDirs += 'src/test/java'
+
+tasks.register('selfcheck_HttpUtilTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.dingtalk.util.HttpUtilTest'
+}
+
+tasks.register('selfcheck_BindingManagerTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.dingtalk.binding.BindingManagerTest'
+}
+
+tasks.register('selfcheck_FileBindingStoreTest', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.dingtalk.binding.FileBindingStoreTest'
+}
+
+tasks.register('selfcheck') {
+    group = 'verification'
+    dependsOn 'selfcheck_HttpUtilTest', 'selfcheck_BindingManagerTest', 'selfcheck_FileBindingStoreTest'
+}
