@@ -35,7 +35,7 @@ public final class DingdingCommand {
     private static final SuggestionProvider<ServerCommandSource> ONLINE_PLAYERS =
             (ctx, builder) -> CommandSource.suggestMatching(
                     ctx.getSource().getServer().getPlayerManager().getPlayerList()
-                            .stream().map(p -> p.getGameProfile().getName()),
+                            .stream().map(p -> p.getGameProfile().name()),
                     builder);
 
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
@@ -107,8 +107,8 @@ public final class DingdingCommand {
         }
 
         var profile = profiles.iterator().next();
-        UUID uuid = profile.getId();
-        String name = profile.getName();
+        UUID uuid = profile.id();
+        String name = profile.name();
 
         BindingStore store = DingtalkOauthLogin.bindingManager().getStore();
         String unionId = store.getUnionId(uuid);
@@ -134,8 +134,8 @@ public final class DingdingCommand {
         }
 
         var profile = profiles.iterator().next();
-        UUID uuid = profile.getId();
-        String name = profile.getName();
+        UUID uuid = profile.id();
+        String name = profile.name();
 
         BindingStore store = DingtalkOauthLogin.bindingManager().getStore();
 
