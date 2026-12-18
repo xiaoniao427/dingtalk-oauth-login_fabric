@@ -1,7 +1,7 @@
-package com.example.dingtalk.mc;
+package com.tzhd427.dingtalk.mc;
 
-import com.example.dingtalk.DingtalkOauthLogin;
-import com.example.dingtalk.binding.BindingManager.Notifier;
+import com.tzhd427.dingtalk.DingtalkOauthLogin;
+import com.tzhd427.dingtalk.binding.BindingManager.Notifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;

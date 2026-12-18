@@ -98,7 +98,7 @@ cd dingtalk-oauth-login
 ### 项目结构
 
 ```
-src/main/java/com/example/dingtalk/
+src/main/java/com/tzhd427/dingtalk/
 ├── DingtalkOauthLogin.java      # 模组入口
 ├── config/ModConfig.java        # 配置管理
 ├── util/HttpUtil.java           # 钉钉 API 请求

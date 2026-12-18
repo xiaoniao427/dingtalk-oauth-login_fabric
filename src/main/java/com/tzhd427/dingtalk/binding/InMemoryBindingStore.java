@@ -1,4 +1,4 @@
-package com.example.dingtalk.binding;
+package com.tzhd427.dingtalk.binding;
 
 import java.util.Map;
 import java.util.UUID;

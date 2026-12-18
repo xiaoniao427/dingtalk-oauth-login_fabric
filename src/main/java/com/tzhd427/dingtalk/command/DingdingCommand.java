@@ -1,8 +1,8 @@
-package com.example.dingtalk.command;
+package com.tzhd427.dingtalk.command;
 
-import com.example.dingtalk.DingtalkOauthLogin;
-import com.example.dingtalk.binding.BindingManager;
-import com.example.dingtalk.binding.BindingStore;
+import com.tzhd427.dingtalk.DingtalkOauthLogin;
+import com.tzhd427.dingtalk.binding.BindingManager;
+import com.tzhd427.dingtalk.binding.BindingStore;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;

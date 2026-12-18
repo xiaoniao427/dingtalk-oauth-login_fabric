@@ -1,4 +1,4 @@
-package com.example.dingtalk.config;
+package com.tzhd427.dingtalk.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

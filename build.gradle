@@ -4,7 +4,7 @@ plugins {
 }
 
 version = '1.0.0'
-group = 'com.example.dingtalk'
+group = 'com.tzhd427.dingtalk'
 
 base { archivesName = 'dingtalk-oauth-login' }
 
@@ -47,19 +47,19 @@ sourceSets {
 tasks.register('selfcheck_HttpUtilTest', JavaExec) {
     group = 'verification'
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.example.dingtalk.util.HttpUtilTest'
+    mainClass = 'com.tzhd427.dingtalk.util.HttpUtilTest'
 }
 
 tasks.register('selfcheck_BindingManagerTest', JavaExec) {
     group = 'verification'
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.example.dingtalk.binding.BindingManagerTest'
+    mainClass = 'com.tzhd427.dingtalk.binding.BindingManagerTest'
 }
 
 tasks.register('selfcheck_FileBindingStoreTest', JavaExec) {
     group = 'verification'
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.example.dingtalk.binding.FileBindingStoreTest'
+    mainClass = 'com.tzhd427.dingtalk.binding.FileBindingStoreTest'
 }
 
 tasks.register('selfcheck') {

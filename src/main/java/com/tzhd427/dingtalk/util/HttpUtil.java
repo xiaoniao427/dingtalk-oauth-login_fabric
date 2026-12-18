@@ -1,4 +1,4 @@
-package com.example.dingtalk.util;
+package com.tzhd427.dingtalk.util;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;

@@ -29,18 +29,18 @@ CP=/tmp/gson/gson.jar
 rm -rf /tmp/out; mkdir -p /tmp/out
 javac -encoding UTF-8 -d /tmp/out -cp "$CP" \
   /tmp/stub/net/fabricmc/loader/api/FabricLoader.java \
-  "$P"/src/main/java/com/example/dingtalk/config/ModConfig.java \
-  "$P"/src/main/java/com/example/dingtalk/util/HttpUtil.java \
-  "$P"/src/main/java/com/example/dingtalk/binding/BindingStore.java \
-  "$P"/src/main/java/com/example/dingtalk/binding/InMemoryBindingStore.java \
-  "$P"/src/main/java/com/example/dingtalk/binding/BindingManager.java \
-  "$P"/src/main/java/com/example/dingtalk/binding/FileBindingStore.java \
-  "$P"/src/test/java/com/example/dingtalk/util/HttpUtilTest.java \
-  "$P"/src/test/java/com/example/dingtalk/binding/BindingManagerTest.java \
-  "$P"/src/test/java/com/example/dingtalk/binding/FileBindingStoreTest.java
-java -cp "/tmp/out:$CP" com.example.dingtalk.util.HttpUtilTest
+  "$P"/src/main/java/com/tzhd427/dingtalk/config/ModConfig.java \
+  "$P"/src/main/java/com/tzhd427/dingtalk/util/HttpUtil.java \
+  "$P"/src/main/java/com/tzhd427/dingtalk/binding/BindingStore.java \
+  "$P"/src/main/java/com/tzhd427/dingtalk/binding/InMemoryBindingStore.java \
+  "$P"/src/main/java/com/tzhd427/dingtalk/binding/BindingManager.java \
+  "$P"/src/main/java/com/tzhd427/dingtalk/binding/FileBindingStore.java \
+  "$P"/src/test/java/com/tzhd427/dingtalk/util/HttpUtilTest.java \
+  "$P"/src/test/java/com/tzhd427/dingtalk/binding/BindingManagerTest.java \
+  "$P"/src/test/java/com/tzhd427/dingtalk/binding/FileBindingStoreTest.java
+java -cp "/tmp/out:$CP" com.tzhd427.dingtalk.util.HttpUtilTest
 echo "---"
-java -cp "/tmp/out:$CP" com.example.dingtalk.binding.BindingManagerTest
+java -cp "/tmp/out:$CP" com.tzhd427.dingtalk.binding.BindingManagerTest
 echo "---"
-java -cp "/tmp/out:$CP" com.example.dingtalk.binding.FileBindingStoreTest
+java -cp "/tmp/out:$CP" com.tzhd427.dingtalk.binding.FileBindingStoreTest
 echo "ALL OK"

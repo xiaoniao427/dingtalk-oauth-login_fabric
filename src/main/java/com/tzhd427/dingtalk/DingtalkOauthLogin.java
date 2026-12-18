@@ -1,11 +1,11 @@
-package com.example.dingtalk;
+package com.tzhd427.dingtalk;
 
-import com.example.dingtalk.binding.BindingManager;
-import com.example.dingtalk.binding.BindingStore;
-import com.example.dingtalk.binding.FileBindingStore;
-import com.example.dingtalk.command.DingdingCommand;
-import com.example.dingtalk.config.ModConfig;
-import com.example.dingtalk.mc.McNotifier;
+import com.tzhd427.dingtalk.binding.BindingManager;
+import com.tzhd427.dingtalk.binding.BindingStore;
+import com.tzhd427.dingtalk.binding.FileBindingStore;
+import com.tzhd427.dingtalk.command.DingdingCommand;
+import com.tzhd427.dingtalk.config.ModConfig;
+import com.tzhd427.dingtalk.mc.McNotifier;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;

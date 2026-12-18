@@ -1,8 +1,8 @@
-package com.example.dingtalk.binding;
+package com.tzhd427.dingtalk.binding;
 
-import com.example.dingtalk.config.ModConfig;
-import com.example.dingtalk.util.HttpUtil;
-import com.example.dingtalk.util.HttpUtil.PollResult;
+import com.tzhd427.dingtalk.config.ModConfig;
+import com.tzhd427.dingtalk.util.HttpUtil;
+import com.tzhd427.dingtalk.util.HttpUtil.PollResult;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
