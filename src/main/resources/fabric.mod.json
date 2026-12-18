@@ -3,9 +3,9 @@
   "id": "dingtalk-oauth-login",
   "version": "${version}",
   "name": "DingTalk OAuth2 Login",
-  "description": "使用钉钉扫码授权登录绑定 Minecraft 账号。",
+  "description": "使用钉钉扫码授权登录绑定 Minecraft 账号。本项目采用 GNU Affero General Public License v3.0（AGPL-3.0）协议。",
   "authors": ["you"],
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "environment": "server",
   "entrypoints": {
     "main": ["com.example.dingtalk.DingtalkOauthLogin"]
